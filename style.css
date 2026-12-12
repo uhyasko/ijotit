@@ -1,0 +1,168 @@
+/* ijotit: classic 90s desktop-app look, same family as ifoundit.
+   Light and dark follow the browser automatically. All colors live in the variables below. */
+:root {
+  color-scheme: light dark;
+  --face: #c0c0c0;        /* gray of windows, buttons, toolbars */
+  --hilite: #ffffff;      /* bevel: top-left outer edge */
+  --light: #dfdfdf;       /* bevel: top-left inner edge */
+  --shade: #808080;       /* bevel: bottom-right inner edge */
+  --dark: #0a0a0a;        /* bevel: bottom-right outer edge */
+  --window: #ffffff;      /* inside of text boxes and lists */
+  --fg: #000000;
+  --muted: #404040;
+  --title-a: #000080;     /* title bar gradient */
+  --title-b: #1084d0;
+  --title-fg: #ffffff;
+  --select: #000080;      /* selected note */
+  --select-fg: #ffffff;
+  --ok: #007a00;
+  --bad: #c00000;
+  --editor-font: Consolas, "Lucida Console", "Courier New", monospace;
+  font: 12px/1.4 "Microsoft Sans Serif", Tahoma, "MS Sans Serif", Geneva, Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --face: #3a3c42;
+    --hilite: #7a7d85;
+    --light: #52555c;
+    --shade: #222327;
+    --dark: #000000;
+    --window: #1e1f23;
+    --fg: #e8e8e8;
+    --muted: #b4b4b4;
+    --title-a: #0c2266;
+    --title-b: #2e6bc9;
+    --select: #2e5fc4;
+    --ok: #5fd35f;
+    --bad: #ff7b72;
+  }
+}
+
+/* The classic bevels, as reusable shadows */
+:root {
+  --raised: inset -1px -1px var(--dark), inset 1px 1px var(--hilite), inset -2px -2px var(--shade), inset 2px 2px var(--light);
+  --sunken: inset -1px -1px var(--hilite), inset 1px 1px var(--shade), inset -2px -2px var(--light), inset 2px 2px var(--dark);
+  --thin-out: inset -1px -1px var(--shade), inset 1px 1px var(--hilite);
+  --thin-in: inset 1px 1px var(--shade), inset -1px -1px var(--hilite);
+}
+
+* { box-sizing: border-box; }
+html { height: 100%; }
+body { margin: 0; color: var(--fg); background: var(--face); }
+
+/* everything lowercase, for fun. delete these three rules to go back to normal capitals. */
+body { text-transform: lowercase; }
+::placeholder { text-transform: lowercase; }
+/* but never change what you type or the names of your notes */
+input, textarea, .listbox .t { text-transform: none; }
+button { text-transform: inherit; }
+
+[hidden] { display: none !important; }
+:focus-visible { outline: 1px dotted var(--fg); outline-offset: -4px; }
+
+/* Classic scrollbars (Chrome/Edge) */
+::-webkit-scrollbar { width: 16px; height: 16px; }
+::-webkit-scrollbar-track { background: repeating-conic-gradient(var(--face) 0 25%, var(--hilite) 0 50%) 0 0 / 2px 2px; }
+::-webkit-scrollbar-thumb { background: var(--face); box-shadow: var(--raised); }
+::-webkit-scrollbar-button:single-button { display: block; height: 16px; width: 16px; background: var(--face); box-shadow: var(--raised); }
+::-webkit-scrollbar-corner { background: var(--face); }
+
+/* ---------- the window ---------- */
+body.app {
+  width: 540px; height: 440px; padding: 3px;
+  display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto;
+  box-shadow: var(--raised); overflow: hidden;
+}
+body.app.full { width: 100vw; height: 100vh; }
+
+/* Title bar */
+.titlebar {
+  display: flex; align-items: center; justify-content: space-between; gap: 6px;
+  min-height: 22px; padding: 2px 3px 2px 4px;
+  background: linear-gradient(90deg, var(--title-a), var(--title-b)); color: var(--title-fg); font-weight: 700;
+}
+.titlebar nav { display: flex; gap: 2px; }
+.brand { display: flex; align-items: center; gap: 5px; }
+.logo { width: 16px; height: 16px; flex: none; image-rendering: pixelated; }
+
+.icon-btn {
+  display: inline-grid; place-items: center; width: 18px; height: 16px; padding: 0;
+  border: 0; border-radius: 0; background: var(--face); color: var(--fg); box-shadow: var(--raised); cursor: pointer;
+}
+.icon-btn:active { box-shadow: var(--sunken); }
+.icon-btn svg { width: 10px; height: 10px; }
+.icon-btn.close { margin-left: 2px; font: 700 11px/1 Arial, sans-serif; }
+
+/* Toolbar: flat buttons that pop up on hover, like old app toolbars */
+.toolbar {
+  display: flex; align-items: center; gap: 1px; flex-wrap: wrap;
+  margin-top: 2px; padding: 2px; box-shadow: var(--thin-out);
+}
+.tool {
+  display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 6px;
+  border: 0; border-radius: 0; background: transparent; color: var(--fg); font: inherit; cursor: pointer;
+}
+.tool svg { width: 16px; height: 16px; flex: none; }
+.tool:hover { box-shadow: var(--thin-out); }
+.tool:active { box-shadow: var(--thin-in); padding: 1px 5px 0 7px; }
+.tool[aria-pressed="true"] {
+  box-shadow: var(--thin-in);
+  background: repeating-conic-gradient(var(--face) 0 25%, var(--light) 0 50%) 0 0 / 2px 2px;
+}
+.tool.small { min-width: 26px; justify-content: center; font-weight: 700; }
+.sep { width: 2px; height: 20px; margin: 0 3px; box-shadow: inset 1px 0 var(--shade), inset -1px 0 var(--hilite); }
+
+/* Notes list + editor */
+main { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 4px; min-height: 0; padding: 4px 2px; }
+body.full main { grid-template-columns: 220px minmax(0, 1fr); }
+
+.sidebar { display: flex; flex-direction: column; gap: 4px; min-height: 0; }
+input[type="search"] {
+  width: 100%; min-height: 22px; padding: 2px 5px; border: 0; border-radius: 0;
+  background: var(--window); color: var(--fg); box-shadow: var(--sunken); font: inherit;
+}
+input:focus { outline: none; }
+
+.listbox {
+  flex: 1; min-height: 0; overflow-y: auto; margin: 0; padding: 2px; list-style: none;
+  background: var(--window); box-shadow: var(--sunken);
+}
+.listbox:focus { outline: none; }
+.listbox li { display: flex; flex-direction: column; padding: 3px 5px; cursor: pointer; }
+.listbox li + li { border-top: 1px dotted var(--light); }
+.listbox .t { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.listbox .d { color: var(--muted); font-size: 10.5px; }
+.listbox li:hover:not(.empty) { background: color-mix(in srgb, var(--select) 15%, transparent); }
+.listbox li[aria-selected="true"], .listbox li[aria-selected="true"]:hover { background: var(--select); color: var(--select-fg); }
+.listbox li[aria-selected="true"] .d { color: var(--select-fg); }
+.listbox:focus-visible li[aria-selected="true"] { outline: 1px dotted var(--select-fg); outline-offset: -2px; }
+.listbox .empty { color: var(--muted); cursor: default; font-style: italic; }
+
+#editor {
+  width: 100%; height: 100%; margin: 0; padding: 6px 8px; resize: none; border: 0; border-radius: 0;
+  background: var(--window); color: var(--fg); box-shadow: var(--sunken);
+  font-family: var(--editor-font); font-size: 13px; line-height: 1.45; tab-size: 4;
+}
+#editor:focus { outline: none; }
+
+/* Status bar with sunken panels */
+.statusbar { display: flex; gap: 2px; font-size: 11px; }
+.statusbar > * { padding: 2px 6px; box-shadow: var(--thin-in); white-space: nowrap; }
+.statusbar #saved { flex: 1; }
+
+/* "are you sure?" box */
+dialog {
+  width: 290px; padding: 3px; border: 0; border-radius: 0;
+  background: var(--face); color: var(--fg); box-shadow: var(--raised), 3px 3px 0 rgba(0, 0, 0, .35);
+}
+dialog::backdrop { background: rgba(0, 0, 0, .12); }
+.dlg-body { display: flex; gap: 12px; align-items: center; padding: 14px 12px 6px; }
+.dlg-body p { margin: 0; overflow-wrap: anywhere; }
+.dlg-icon { width: 32px; height: 32px; flex: none; }
+.dlg-actions { display: flex; justify-content: center; gap: 6px; padding: 8px 0 8px; }
+.button {
+  min-width: 75px; min-height: 23px; padding: 3px 12px; border: 0; border-radius: 0;
+  background: var(--face); color: var(--fg); box-shadow: var(--raised); font: inherit; cursor: pointer;
+}
+.button.primary { box-shadow: 0 0 0 1px var(--dark), var(--raised); font-weight: 700; }
+.button:active { box-shadow: var(--sunken); padding: 4px 11px 2px 13px; }

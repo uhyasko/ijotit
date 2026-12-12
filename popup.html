@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="light dark">
+  <title>ijotit</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="app">
+  <header class="titlebar">
+    <span class="brand"><img class="logo" src="icons/icon-32.png" alt="">ijotit</span>
+    <nav>
+      <button class="icon-btn" id="popout" title="open in its own window" aria-label="open in its own window">
+        <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 3h7v8H1z M4 1h7v7" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+      </button>
+      <button class="icon-btn close" id="close" title="close" aria-label="close">&#x2715;</button>
+    </nav>
+  </header>
+
+  <div class="toolbar" role="toolbar" aria-label="note tools">
+    <button class="tool" id="new" title="new note (alt+n)">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5h6.5L13 5v9.5H3z" fill="var(--window)" stroke="currentColor"/><path d="M9.5 1.5V5H13" fill="none" stroke="currentColor"/><path d="M8 7.5v5M5.5 10h5" stroke="var(--ok)" stroke-width="1.6"/></svg>
+      new
+    </button>
+    <button class="tool" id="delete" title="delete this note">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4.5h8l-.8 10H4.8z" fill="var(--window)" stroke="currentColor"/><path d="M2.5 4.5h11M6 4.5V2h4v2.5" fill="none" stroke="currentColor"/><path d="M6.5 7v5M9.5 7v5" stroke="var(--bad)"/></svg>
+      delete
+    </button>
+    <span class="sep" aria-hidden="true"></span>
+    <button class="tool" id="copy" title="copy the whole note">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 1.5h7v9h-7z" fill="var(--window)" stroke="currentColor"/><path d="M6.5 5.5h7v9h-7z" fill="var(--window)" stroke="currentColor"/></svg>
+      copy
+    </button>
+    <button class="tool" id="download" title="save as a .txt file (ctrl+s)">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h10l2 2v10H2z" fill="var(--title-b)"/><path d="M4.5 2h6v4h-6z" fill="var(--window)"/><path d="M4 9h8v5H4z" fill="var(--light)"/></svg>
+      save .txt
+    </button>
+    <span class="sep" aria-hidden="true"></span>
+    <button class="tool" id="wrap" title="word wrap" aria-pressed="true">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h9a2.5 2.5 0 0 1 0 5H8M2 12h3" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M9.5 11l-2 2 2 2" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+      wrap
+    </button>
+    <button class="tool small" id="smaller" title="smaller text" aria-label="smaller text">a-</button>
+    <button class="tool small" id="bigger" title="bigger text" aria-label="bigger text">a+</button>
+  </div>
+
+  <main>
+    <aside class="sidebar">
+      <input type="search" id="filter" placeholder="search notes" aria-label="search notes">
+      <ul id="list" class="listbox" role="listbox" aria-label="your notes" tabindex="0"></ul>
+    </aside>
+    <textarea id="editor" spellcheck="true" placeholder="start typing. it saves by itself." aria-label="note text"></textarea>
+  </main>
+
+  <footer class="statusbar">
+    <span id="saved">saved</span>
+    <span id="count">0 words</span>
+    <span id="total">1 note</span>
+  </footer>
+
+  <dialog id="confirm">
+    <div class="titlebar"><span>ijotit</span></div>
+    <form method="dialog">
+      <div class="dlg-body">
+        <svg class="dlg-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 30 29H2z" fill="#ffd400" stroke="#000"/><path d="M15 11h2l-.4 9h-1.2zM15 23h2v2h-2z" fill="#000"/></svg>
+        <p id="confirm-msg">delete this note?</p>
+      </div>
+      <div class="dlg-actions">
+        <button class="button primary" value="yes">yes</button>
+        <button class="button" value="no" id="confirm-no">no</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="popup.js" type="module"></script>
+</body>
+</html>
